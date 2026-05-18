@@ -1,0 +1,113 @@
+Create a fully functional calming wellness web app called “Nature Calm”.
+
+The app should have a beautiful modern UI inspired by nature, relaxation, healing, and peace. Use soft pastel colors like lavender, sage green, sky blue, beige, and white. Add smooth animations, glassmorphism cards, glowing effects, relaxing transitions, and calming nature backgrounds.
+
+The app must be mobile responsive and browser-ready.
+
+FEATURES:
+
+1. Mood Selection
+Create mood cards for:
+- Anxiety
+- Stress
+- Sad
+- Overthinking
+- Angry
+- Calm
+
+When a mood is selected, show personalized calming activities, breathing exercises, nature sounds, and motivational quotes.
+
+2. Relaxing Nature Sounds
+Add a sound player with:
+- Rain
+- Ocean Waves
+- Forest Birds
+- Waterfall
+- Wind
+- Night Ambience
+- Soft Piano
+- Meditation Music
+
+Include:
+- Play/Pause
+- Volume Control
+- Background playback
+- Beautiful animated audio cards
+
+3. Breathing Exercises
+Create animated breathing exercises with glowing circles and smooth scaling animations.
+
+Include:
+- 4-4-4 Breathing
+- 4-7-8 Breathing
+- Anxiety Relief Breathing
+- Sleep Breathing
+
+Show:
+- Breathe In
+- Hold
+- Breathe Out
+
+with calming animations and timer guidance.
+
+4. Sleep & Relax Section
+Add:
+- Sleep timer
+- Bedtime reminder
+- Relaxing sleep sounds
+- Dark mode sleep screen
+- Moon and stars animation
+- Good night calming quotes
+
+5. Daily Mood Tracker
+Allow users to save their daily mood with emojis and view weekly mood progress.
+
+6. Journal Section
+Users can:
+- Write notes
+- Save thoughts
+- Write gratitude entries
+- Track feelings
+
+7. Motivation & Quotes
+Display peaceful motivational quotes related to healing, calmness, positivity, and self-care.
+
+8. Emergency Calm Button
+Create a floating “Calm Me” button that instantly opens:
+- Deep breathing exercise
+- Calm sound
+- Positive reassurance message
+
+9. Animated Nature Backgrounds
+Add relaxing animated backgrounds:
+- Rain
+- Clouds
+- River waves
+- Fireflies
+- Snowfall
+- Swaying flowers
+- Forest ambience
+
+10. UI Design
+Use:
+- Rounded buttons
+- Soft shadows
+- Glassmorphism
+- Elegant typography
+- Smooth page transitions
+- Cute calming icons
+- Modern wellness app aesthetic
+
+TECH STACK:
+- React
+- Tailwind CSS
+- Framer Motion
+- LocalStorage for saving moods and journal entries
+
+Generate:
+- Complete project structure
+- All files automatically
+- Clean responsive code
+- Browser-ready application
+
+The app should feel premium, peaceful, emotional, relaxing, and aesthetically beautiful.

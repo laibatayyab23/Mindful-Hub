@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Nature Calm"
+version = "1.0.0"
+id = "artifacts/nature-calm"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21471
+
+[services.development]
+run = "pnpm --filter @workspace/nature-calm run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/nature-calm", "run", "build" ]
+publicDir = "artifacts/nature-calm/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21471"
+BASE_PATH = "/"
