@@ -1,0 +1,191 @@
+Create a fully functional premium calming wellness web app called “Nature Calm”.
+
+Front Page Hero Section:
+
+BIG FUNNY HEADER:
+“Your Last 2 Brain Cells Deserve a Vacation 🌿😭”
+
+Subheading:
+A peaceful little corner of the internet for stressed students, tired humans, professional overthinkers, and people who accidentally opened 37 tabs again.
+
+Add a glowing “Calm Me Now” button with smooth floating animation.
+
+The app should feel cozy, funny, emotional, relaxing, aesthetic, and immersive while still looking modern and premium.
+
+Use:
+
+* Soft pastel colors
+* Sage green
+* Lavender
+* Sky blue
+* Beige
+* White
+* Glassmorphism
+* Floating particles
+* Calm animations
+* Smooth transitions
+* Cute nature illustrations
+* Dreamy lighting effects
+
+FEATURES:
+
+1. Mood Selection
+   Animated mood cards:
+
+* Anxiety 😟
+* Stress 😭
+* Sad 😢
+* Angry 😤
+* Overthinking 🧠
+* Sleepy 😴
+* Emotionally Crispy 🍞
+* Calm 🌸
+
+Each mood unlocks:
+
+* Personalized calming activities
+* Funny comforting messages
+* Nature sounds
+* Relaxation tips
+* Healing quotes
+
+Example funny messages:
+
+* “Breathe bestie, the math exam is over.”
+* “Your WiFi survived. You will too.”
+* “One deep breath away from barking at people.”
+
+2. Nature Sounds
+   Create beautiful animated audio cards for:
+
+* Rain
+* Ocean Waves
+* Forest Birds
+* Waterfall
+* Campfire
+* Thunderstorm
+* Lo-fi Chill
+* Meditation Music
+
+Add:
+
+* Volume controls
+* Audio visualizer
+* Favorite button
+* Smooth transitions
+* Background playback
+
+3. Breathing Exercises
+   Create glowing animated breathing exercises:
+
+* 4-4-4 Breathing
+* 4-7-8 Breathing
+* Panic Calm Mode
+* Sleep Breathing
+
+Show:
+
+* Breathe In
+* Hold
+* Exhale
+
+Add floating particles and relaxing pulse animations.
+
+4. Emergency Calm Button
+   A floating button always visible:
+   “PANIC BUTTON BUT CUTE ✨”
+
+When clicked:
+
+* Dark calming overlay appears
+* Rain sounds start automatically
+* Deep breathing animation begins
+* Funny reassurance messages appear:
+
+  * “Nobody remembers your embarrassing moment except you.”
+  * “Drink water before fighting people.”
+  * “Your assignments can wait 10 seconds.”
+
+5. Sleep & Night Mode
+   Add:
+
+* Sleep timer
+* Bedtime reminders
+* Dreamy moon animations
+* Floating stars
+* Night ambience
+* Sleep stories
+* “Go To Sleep Bestie” mode
+
+6. Mood Tracker
+   Users can:
+
+* Save moods with emojis
+* Track emotional patterns
+* View calming animated charts
+
+7. Journal & Gratitude Diary
+   Allow users to:
+
+* Write thoughts
+* Save feelings
+* Add gratitude notes
+* Save happy memories
+
+Add aesthetic notebook animations.
+
+8. Mini Relaxation Activities
+   Include:
+
+* Bubble popping game
+* Water ripple interaction
+* Floating lantern release
+* Zen sand interaction
+* Cloud tapping relaxation game
+
+9. AI Wellness Buddy
+   Add a cute AI assistant called “Mochi”.
+
+Mochi gives:
+
+* Funny calming advice
+* Relaxation suggestions
+* Motivational messages
+* Mood support
+
+10. UI Style
+    Use:
+
+* React
+* Tailwind CSS
+* Framer Motion
+* LocalStorage
+
+Design should include:
+
+* Rounded cards
+* Soft shadows
+* Floating animations
+* Cute icons
+* Premium wellness aesthetic
+* Mobile responsiveness
+* Smooth page transitions
+
+The app should feel:
+
+* Funny
+* Cozy
+* Peaceful
+* Emotional
+* Aesthetic
+* Safe
+* Relaxing
+* Gen-Z friendly
+* Premium and immersive
+
+Generate:
+
+* Full project structure
+* All files automatically
+* Browser-ready application
+* Clean organized reusable code

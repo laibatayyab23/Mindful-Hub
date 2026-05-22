@@ -1,16 +1,21 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Wind } from "lucide-react";
+import { X, Sparkles } from "lucide-react";
 import { audioService } from "@/lib/audio";
 
 const REASSURANCES = [
-  "You are safe. You are breathing. This moment will pass.",
-  "Your body knows how to calm itself. Trust the breath.",
-  "This feeling is temporary. You are stronger than you know.",
-  "Right here, right now — you are okay.",
-  "Breathe with me. In through the nose... out through the mouth.",
-  "You have survived every difficult moment so far. You will survive this too.",
-  "Let the breath anchor you. You are present. You are safe.",
+  "Nobody remembers your embarrassing moment except you. 🫂",
+  "Drink water before fighting people. 💧",
+  "Your assignments can wait 10 seconds. Breathe first.",
+  "Breathe bestie, the math exam is over. 📝✌️",
+  "Your WiFi survived. You will too. 📶💪",
+  "One deep breath away from barking at people. Let's not. 🐶",
+  "You have survived every hard moment so far. This one too.",
+  "The drama is temporary. You are permanent. 🌿",
+  "Whoever made you feel this bad doesn't deserve your tears. 💚",
+  "Your body is safe right now. Just breathe.",
+  "Even plants need storms to grow. You're growing. 🌱",
+  "Ten seconds. Just breathe for ten seconds.",
 ];
 
 type Phase = "in" | "hold" | "out";
@@ -19,18 +24,24 @@ export default function CalmButton() {
   const [open, setOpen] = useState(false);
   const [phase, setPhase] = useState<Phase>("in");
   const [count, setCount] = useState(4);
-  const [message] = useState(() => REASSURANCES[Math.floor(Math.random() * REASSURANCES.length)]);
+  const [msgIdx] = useState(() => Math.floor(Math.random() * REASSURANCES.length));
+  const [currentMsg, setCurrentMsg] = useState(msgIdx);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const msgTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => {
     if (!open) return;
-    audioService.play("breathe", 0.3);
+    audioService.play("rain", 0.25);
     runCycle("in", 4);
+    msgTimerRef.current = setInterval(() => {
+      setCurrentMsg(m => (m + 1) % REASSURANCES.length);
+    }, 6000);
     return () => {
-      audioService.stop("breathe");
+      audioService.stop("rain");
       if (intervalRef.current) clearInterval(intervalRef.current);
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
+      if (msgTimerRef.current) clearInterval(msgTimerRef.current);
     };
   }, [open]);
 
@@ -47,7 +58,7 @@ export default function CalmButton() {
         if (startPhase === "in") {
           timeoutRef.current = setTimeout(() => runCycle("hold", 4), 200);
         } else if (startPhase === "hold") {
-          timeoutRef.current = setTimeout(() => runCycle("out", 4), 200);
+          timeoutRef.current = setTimeout(() => runCycle("out", 6), 200);
         } else {
           timeoutRef.current = setTimeout(() => runCycle("in", 4), 200);
         }
@@ -55,13 +66,11 @@ export default function CalmButton() {
     }, 1000);
   }
 
-  const phaseLabel = phase === "in" ? "Breathe In" : phase === "hold" ? "Hold" : "Breathe Out";
-  const phaseColor = phase === "in"
-    ? "rgba(80,180,120,0.6)"
-    : phase === "hold"
-    ? "rgba(180,140,220,0.6)"
-    : "rgba(100,170,220,0.5)";
-
+  const phaseLabel = phase === "in" ? "Breathe In 🌿" : phase === "hold" ? "Hold 💜" : "Breathe Out 💨";
+  const phaseColor =
+    phase === "in" ? "rgba(80,180,120,0.65)" :
+    phase === "hold" ? "rgba(170,130,220,0.65)" :
+    "rgba(100,170,220,0.55)";
   const circleScale = phase === "in" ? 1.45 : phase === "hold" ? 1.45 : 1;
 
   function handleClose() {
@@ -70,28 +79,27 @@ export default function CalmButton() {
     setCount(4);
     if (intervalRef.current) clearInterval(intervalRef.current);
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    if (msgTimerRef.current) clearInterval(msgTimerRef.current);
   }
 
   return (
     <>
-      {/* Floating button */}
       {!open && (
         <motion.button
           initial={{ scale: 0, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ delay: 0.5, type: "spring" }}
-          whileHover={{ scale: 1.08 }}
+          whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.95 }}
           onClick={() => setOpen(true)}
           data-testid="calm-me-button"
-          className="fixed bottom-24 right-4 lg:bottom-8 lg:right-8 z-50 w-14 h-14 rounded-full bg-primary text-white flex items-center justify-center font-semibold text-xs tracking-wide calm-pulse shadow-lg"
-          title="Emergency Calm"
+          className="fixed bottom-24 right-4 lg:bottom-8 lg:right-8 z-50 w-14 h-14 rounded-full bg-primary text-white flex items-center justify-center calm-pulse shadow-lg"
+          title="PANIC BUTTON BUT CUTE ✨"
         >
-          <Wind size={22} />
+          <Sparkles size={22} />
         </motion.button>
       )}
 
-      {/* Fullscreen overlay */}
       <AnimatePresence>
         {open && (
           <motion.div
@@ -101,7 +109,6 @@ export default function CalmButton() {
             className="fixed inset-0 z-[100] flex flex-col items-center justify-center"
             style={{ background: "linear-gradient(135deg, hsl(225,28%,8%) 0%, hsl(240,25%,12%) 50%, hsl(155,20%,9%) 100%)" }}
           >
-            {/* Close */}
             <button
               onClick={handleClose}
               data-testid="calm-close"
@@ -112,7 +119,7 @@ export default function CalmButton() {
 
             {/* Stars */}
             <div className="absolute inset-0 overflow-hidden pointer-events-none">
-              {Array.from({ length: 40 }).map((_, i) => (
+              {Array.from({ length: 50 }).map((_, i) => (
                 <div
                   key={i}
                   className="absolute rounded-full bg-white"
@@ -127,49 +134,55 @@ export default function CalmButton() {
               ))}
             </div>
 
-            <p className="text-white/50 text-sm mb-12 tracking-widest uppercase font-sans">
-              Emergency Calm
+            <p className="text-white/40 text-xs mb-8 tracking-widest uppercase font-sans">
+              ✨ Panic Button But Cute ✨
             </p>
 
             {/* Breathing circle */}
-            <div className="relative flex items-center justify-center mb-12">
-              {/* Outer glow rings */}
+            <div className="relative flex items-center justify-center mb-10">
               <motion.div
-                animate={{ scale: circleScale * 1.15, opacity: 0.15 }}
-                transition={{ duration: phase === "in" ? 4 : phase === "hold" ? 0.3 : 4, ease: "easeInOut" }}
+                animate={{ scale: circleScale * 1.2, opacity: 0.12 }}
+                transition={{ duration: phase === "in" ? 4 : phase === "hold" ? 0.3 : 6, ease: "easeInOut" }}
                 className="absolute rounded-full"
-                style={{ width: 220, height: 220, background: phaseColor }}
+                style={{ width: 230, height: 230, background: phaseColor }}
               />
               <motion.div
-                animate={{ scale: circleScale * 1.05, opacity: 0.25 }}
-                transition={{ duration: phase === "in" ? 4 : phase === "hold" ? 0.3 : 4, ease: "easeInOut" }}
+                animate={{ scale: circleScale * 1.08, opacity: 0.22 }}
+                transition={{ duration: phase === "in" ? 4 : phase === "hold" ? 0.3 : 6, ease: "easeInOut" }}
                 className="absolute rounded-full"
-                style={{ width: 200, height: 200, background: phaseColor }}
+                style={{ width: 210, height: 210, background: phaseColor }}
               />
-              {/* Main circle */}
               <motion.div
                 animate={{
                   scale: circleScale,
-                  boxShadow: `0 0 40px ${phaseColor}, 0 0 80px ${phaseColor.replace("0.6", "0.2")}`,
+                  boxShadow: `0 0 50px ${phaseColor}, 0 0 100px ${phaseColor.replace("0.65", "0.15")}`,
                 }}
-                transition={{ duration: phase === "in" ? 4 : phase === "hold" ? 0.3 : 4, ease: "easeInOut" }}
+                transition={{ duration: phase === "in" ? 4 : phase === "hold" ? 0.3 : 6, ease: "easeInOut" }}
                 className="relative flex flex-col items-center justify-center rounded-full text-white"
                 style={{ width: 180, height: 180, background: phaseColor }}
               >
-                <span className="text-2xl font-light font-serif">{count}</span>
-                <span className="text-xs tracking-wider mt-1 font-sans opacity-80">{phaseLabel}</span>
+                <span className="text-3xl font-light font-serif">{count}</span>
+                <span className="text-xs tracking-wider mt-1 font-sans opacity-90">{phaseLabel}</span>
               </motion.div>
             </div>
 
-            {/* Reassurance */}
-            <motion.p
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
-              className="text-white/80 text-center max-w-xs text-lg font-serif italic leading-relaxed px-6"
-            >
-              "{message}"
-            </motion.p>
+            {/* Rotating funny messages */}
+            <AnimatePresence mode="wait">
+              <motion.p
+                key={currentMsg}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.4 }}
+                className="text-white/85 text-center max-w-sm text-base font-sans leading-relaxed px-8"
+              >
+                {REASSURANCES[currentMsg]}
+              </motion.p>
+            </AnimatePresence>
+
+            <p className="text-white/30 text-xs mt-8 font-sans">
+              Rain is playing softly. You're okay. 🌧️
+            </p>
           </motion.div>
         )}
       </AnimatePresence>

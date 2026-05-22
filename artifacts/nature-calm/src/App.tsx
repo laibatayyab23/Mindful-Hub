@@ -14,6 +14,8 @@ import Sleep from "@/pages/sleep";
 import Tracker from "@/pages/tracker";
 import Journal from "@/pages/journal";
 import Quotes from "@/pages/quotes";
+import Games from "@/pages/games";
+import Mochi from "@/pages/mochi";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient();
@@ -58,6 +60,8 @@ function Router() {
         <Route path="/tracker" component={() => <AnimatedRoute component={Tracker} />} />
         <Route path="/journal" component={() => <AnimatedRoute component={Journal} />} />
         <Route path="/quotes" component={() => <AnimatedRoute component={Quotes} />} />
+        <Route path="/games" component={() => <AnimatedRoute component={Games} />} />
+        <Route path="/mochi" component={() => <AnimatedRoute component={Mochi} />} />
         <Route component={NotFound} />
       </Switch>
     </AnimatePresence>

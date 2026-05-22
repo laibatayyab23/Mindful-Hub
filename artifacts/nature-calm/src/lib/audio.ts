@@ -15,7 +15,7 @@ function getMasterGain(): GainNode | null {
   return _masterGain;
 }
 
-export type SoundType = "rain" | "ocean" | "birds" | "waterfall" | "wind" | "night" | "piano" | "meditation" | "breathe";
+export type SoundType = "rain" | "ocean" | "birds" | "waterfall" | "wind" | "night" | "piano" | "meditation" | "breathe" | "campfire" | "thunderstorm";
 
 interface SoundInstance {
   stop: () => void;
@@ -90,6 +90,31 @@ function playNoise(ctx: AudioContext, destination: AudioNode, type: string): () 
   } else if (type === "waterfall") {
     filter.type = "lowpass";
     filter.frequency.value = 900;
+  } else if (type === "campfire") {
+    filter.type = "bandpass";
+    filter.frequency.value = 700;
+    filter.Q.value = 0.3;
+    lfo = ctx.createOscillator();
+    lfo.type = "sine";
+    lfo.frequency.value = 2.5;
+    const lfoGain = ctx.createGain();
+    lfoGain.gain.value = 250;
+    lfo.connect(lfoGain);
+    lfoGain.connect(filter.frequency);
+    lfo.start();
+    toStop.push(lfo, lfoGain);
+  } else if (type === "thunderstorm") {
+    filter.type = "lowpass";
+    filter.frequency.value = 1400;
+    lfo = ctx.createOscillator();
+    lfo.type = "sine";
+    lfo.frequency.value = 0.05;
+    const lfoGain = ctx.createGain();
+    lfoGain.gain.value = 600;
+    lfo.connect(lfoGain);
+    lfoGain.connect(filter.frequency);
+    lfo.start();
+    toStop.push(lfo, lfoGain);
   }
 
   noise.connect(filter);
@@ -161,7 +186,7 @@ export const audioService = {
 
     if (type === "breathe") {
       stopFn = playBreatheTone(ctx, gainNode);
-    } else if (["rain", "ocean", "waterfall", "wind"].includes(type)) {
+    } else if (["rain", "ocean", "waterfall", "wind", "campfire", "thunderstorm"].includes(type)) {
       stopFn = playNoise(ctx, gainNode, type);
     } else {
       stopFn = playTones(ctx, gainNode, type);

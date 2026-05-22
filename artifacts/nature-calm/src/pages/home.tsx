@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { Wind, Music, Moon, BarChart2, BookOpen, Sparkles, Heart, ArrowRight } from "lucide-react";
+import { Wind, Music, Moon, BarChart2, BookOpen, Sparkles, Heart, ArrowRight, Gamepad2, Bot } from "lucide-react";
 import NatureBg from "@/components/nature-bg";
 
 const quickLinks = [
@@ -11,14 +11,8 @@ const quickLinks = [
   { path: "/tracker", icon: BarChart2, label: "Tracker", color: "from-amber-400/20 to-orange-400/20", border: "border-amber-300/30", glow: "" },
   { path: "/journal", icon: BookOpen, label: "Journal", color: "from-green-400/20 to-emerald-400/20", border: "border-green-300/30", glow: "" },
   { path: "/quotes", icon: Sparkles, label: "Quotes", color: "from-fuchsia-400/20 to-purple-400/20", border: "border-fuchsia-300/30", glow: "glow-lavender" },
-];
-
-const greetings = [
-  "Welcome back. Take a breath.",
-  "A moment for yourself.",
-  "You deserve this peace.",
-  "Let nature calm your mind.",
-  "Your sanctuary is ready.",
+  { path: "/games", icon: Gamepad2, label: "Games", color: "from-pink-400/20 to-rose-400/20", border: "border-pink-300/30", glow: "" },
+  { path: "/mochi", icon: Bot, label: "Mochi 🍡", color: "from-orange-400/20 to-amber-400/20", border: "border-orange-300/30", glow: "" },
 ];
 
 const tips = [
@@ -33,40 +27,58 @@ const tips = [
 export default function Home() {
   const hour = new Date().getHours();
   const timeGreeting = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
-  const greeting = greetings[Math.floor(Math.random() * greetings.length)];
   const tip = tips[Math.floor(Math.random() * tips.length)];
 
   return (
-    <div className="relative min-h-screen px-4 py-8 lg:py-12 lg:px-8 overflow-hidden">
+    <div className="relative min-h-screen px-4 py-8 lg:py-10 lg:px-8 overflow-hidden">
       <NatureBg />
 
       <div className="relative z-10 max-w-2xl mx-auto">
-        {/* Header */}
+        {/* Funny hero header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="mb-10"
+          className="mb-8"
         >
-          <p className="text-muted-foreground text-sm font-sans tracking-wide mb-1">{timeGreeting}</p>
-          <h1 className="text-3xl lg:text-4xl font-serif font-semibold text-foreground leading-tight">
-            {greeting}
+          <p className="text-muted-foreground text-xs font-sans tracking-widest uppercase mb-3">{timeGreeting} ✨</p>
+          <h1 className="text-3xl lg:text-4xl font-serif font-bold text-foreground leading-tight mb-3">
+            Your Last 2 Brain Cells<br />
+            <span className="text-primary">Deserve a Vacation 🌿😭</span>
           </h1>
-          <p className="mt-2 text-muted-foreground text-base font-sans">
-            Nature Calm is your personal space for stillness.
+          <p className="text-muted-foreground text-sm font-sans leading-relaxed max-w-md">
+            A peaceful little corner of the internet for stressed students, tired humans, professional overthinkers, and people who accidentally opened 37 tabs again.
           </p>
+
+          {/* Calm Me Now button */}
+          <motion.div
+            className="mt-6"
+            animate={{ y: [0, -5, 0] }}
+            transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
+          >
+            <Link href="/breathe">
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.97 }}
+                className="px-6 py-3 rounded-full bg-primary text-white font-semibold text-sm font-sans shadow-lg glow-green transition-all"
+                style={{ boxShadow: "0 0 24px rgba(100,160,110,0.4), 0 4px 16px rgba(0,0,0,0.15)" }}
+              >
+                ✨ Calm Me Now
+              </motion.button>
+            </Link>
+          </motion.div>
         </motion.div>
 
         {/* Wellness tip card */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.15, duration: 0.5 }}
-          className="glass rounded-2xl p-5 mb-8 border border-primary/20"
+          transition={{ delay: 0.2, duration: 0.5 }}
+          className="glass rounded-2xl p-4 mb-8 border border-primary/20"
         >
           <div className="flex items-start gap-3">
-            <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-              <Sparkles size={14} className="text-primary" />
+            <div className="w-7 h-7 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <Sparkles size={13} className="text-primary" />
             </div>
             <div>
               <p className="text-xs font-semibold text-primary tracking-wide uppercase mb-1 font-sans">Did you know?</p>
@@ -79,27 +91,27 @@ export default function Home() {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 0.25, duration: 0.5 }}
+          transition={{ delay: 0.3, duration: 0.5 }}
           className="mb-8"
         >
           <p className="text-xs font-semibold text-muted-foreground uppercase tracking-widest mb-4 font-sans">Where would you like to go?</p>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             {quickLinks.map(({ path, icon: Icon, label, color, border, glow }, i) => (
               <Link key={path} href={path}>
                 <motion.div
                   initial={{ opacity: 0, scale: 0.92 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 0.3 + i * 0.06, duration: 0.35 }}
+                  transition={{ delay: 0.35 + i * 0.05, duration: 0.3 }}
                   whileHover={{ scale: 1.03, y: -2 }}
                   whileTap={{ scale: 0.97 }}
-                  data-testid={`home-quick-${label.toLowerCase()}`}
+                  data-testid={`home-quick-${label.toLowerCase().replace(/[^a-z]/g, "")}`}
                   className={`glass rounded-2xl p-4 border ${border} bg-gradient-to-br ${color} cursor-pointer group transition-all duration-200 ${glow}`}
                 >
                   <div className="flex items-center justify-between mb-3">
-                    <div className="w-9 h-9 rounded-xl bg-white/30 dark:bg-white/10 flex items-center justify-center">
-                      <Icon size={18} className="text-foreground/70 group-hover:text-foreground transition-colors" />
+                    <div className="w-8 h-8 rounded-xl bg-white/30 dark:bg-white/10 flex items-center justify-center">
+                      <Icon size={16} className="text-foreground/70 group-hover:text-foreground transition-colors" />
                     </div>
-                    <ArrowRight size={14} className="text-muted-foreground group-hover:text-foreground group-hover:translate-x-0.5 transition-all" />
+                    <ArrowRight size={13} className="text-muted-foreground group-hover:text-foreground group-hover:translate-x-0.5 transition-all" />
                   </div>
                   <p className="text-sm font-semibold font-sans text-foreground">{label}</p>
                 </motion.div>
@@ -108,28 +120,30 @@ export default function Home() {
           </div>
         </motion.div>
 
-        {/* Today's quick mood check */}
+        {/* Quick mood check */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.7 }}
+          transition={{ delay: 0.8 }}
           className="glass rounded-2xl p-5 border border-border/50"
         >
-          <p className="text-sm font-semibold text-foreground mb-3 font-sans">How are you feeling right now?</p>
+          <p className="text-sm font-semibold text-foreground mb-1 font-sans">How are you feeling right now?</p>
+          <p className="text-xs text-muted-foreground font-sans mb-3">Tap your vibe and we'll help you out 💚</p>
           <div className="flex gap-2 flex-wrap">
             {[
-              { label: "Anxious", path: "/mood", color: "hover:bg-purple-100/60 dark:hover:bg-purple-900/30" },
-              { label: "Stressed", path: "/mood", color: "hover:bg-orange-100/60 dark:hover:bg-orange-900/30" },
-              { label: "Sad", path: "/mood", color: "hover:bg-blue-100/60 dark:hover:bg-blue-900/30" },
-              { label: "Overthinking", path: "/mood", color: "hover:bg-indigo-100/60 dark:hover:bg-indigo-900/30" },
-              { label: "Angry", path: "/mood", color: "hover:bg-red-100/60 dark:hover:bg-red-900/30" },
-              { label: "Calm", path: "/mood", color: "hover:bg-emerald-100/60 dark:hover:bg-emerald-900/30" },
+              { label: "😰 Anxious", path: "/mood" },
+              { label: "😭 Stressed", path: "/mood" },
+              { label: "😢 Sad", path: "/mood" },
+              { label: "🌀 Overthinking", path: "/mood" },
+              { label: "😤 Angry", path: "/mood" },
+              { label: "😴 Sleepy", path: "/mood" },
+              { label: "🍞 Crispy", path: "/mood" },
+              { label: "😌 Calm", path: "/mood" },
             ].map(m => (
               <Link key={m.label} href={m.path}>
                 <motion.button
-                  whileTap={{ scale: 0.95 }}
-                  data-testid={`home-mood-${m.label.toLowerCase()}`}
-                  className={`px-3 py-1.5 rounded-full text-sm font-medium font-sans border border-border/50 bg-muted/50 ${m.color} transition-colors cursor-pointer`}
+                  whileTap={{ scale: 0.93 }}
+                  className="px-3 py-1.5 rounded-full text-xs font-medium font-sans border border-border/50 bg-muted/50 hover:bg-muted transition-colors cursor-pointer"
                 >
                   {m.label}
                 </motion.button>

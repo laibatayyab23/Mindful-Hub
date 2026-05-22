@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { Home, Wind, Music, Moon, BarChart2, BookOpen, Sparkles, Heart } from "lucide-react";
+import { Home, Wind, Music, Moon, BarChart2, BookOpen, Sparkles, Heart, Gamepad2, Bot } from "lucide-react";
 import { useTheme } from "@/App";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
@@ -13,6 +13,8 @@ const navItems = [
   { path: "/tracker", icon: BarChart2, label: "Tracker" },
   { path: "/journal", icon: BookOpen, label: "Journal" },
   { path: "/quotes", icon: Sparkles, label: "Quotes" },
+  { path: "/games", icon: Gamepad2, label: "Games" },
+  { path: "/mochi", icon: Bot, label: "Mochi 🍡" },
 ];
 
 export default function Nav() {

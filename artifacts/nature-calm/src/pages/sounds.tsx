@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Play, Pause, Volume2 } from "lucide-react";
+import { Play, Pause, Volume2, Heart } from "lucide-react";
 import { audioService, SoundType } from "@/lib/audio";
+import { useLocalStorage } from "@/hooks/use-local-storage";
 
 interface SoundCard {
   id: SoundType;
@@ -18,8 +19,10 @@ const sounds: SoundCard[] = [
   { id: "ocean", label: "Ocean Waves", description: "Gentle waves on shore", icon: "🌊", color: "text-sky-600 dark:text-sky-300", bg: "from-sky-100/50 to-cyan-100/50 dark:from-sky-900/30 dark:to-cyan-900/30", border: "border-sky-300/40" },
   { id: "birds", label: "Forest Birds", description: "Morning birdsong", icon: "🐦", color: "text-green-600 dark:text-green-300", bg: "from-green-100/50 to-emerald-100/50 dark:from-green-900/30 dark:to-emerald-900/30", border: "border-green-300/40" },
   { id: "waterfall", label: "Waterfall", description: "Cascading water flow", icon: "💧", color: "text-cyan-600 dark:text-cyan-300", bg: "from-cyan-100/50 to-teal-100/50 dark:from-cyan-900/30 dark:to-teal-900/30", border: "border-cyan-300/40" },
+  { id: "campfire", label: "Campfire", description: "Crackling warm fire", icon: "🔥", color: "text-orange-600 dark:text-orange-300", bg: "from-orange-100/50 to-amber-100/50 dark:from-orange-900/30 dark:to-amber-900/30", border: "border-orange-300/40" },
+  { id: "thunderstorm", label: "Thunderstorm", description: "Rain with distant thunder", icon: "⛈️", color: "text-indigo-600 dark:text-indigo-300", bg: "from-indigo-100/50 to-slate-100/50 dark:from-indigo-900/30 dark:to-slate-900/30", border: "border-indigo-300/40" },
   { id: "wind", label: "Wind", description: "Soft breeze through trees", icon: "🍃", color: "text-teal-600 dark:text-teal-300", bg: "from-teal-100/50 to-green-100/50 dark:from-teal-900/30 dark:to-green-900/30", border: "border-teal-300/40" },
-  { id: "night", label: "Night Ambience", description: "Crickets and night sounds", icon: "🌙", color: "text-indigo-600 dark:text-indigo-300", bg: "from-indigo-100/50 to-violet-100/50 dark:from-indigo-900/30 dark:to-violet-900/30", border: "border-indigo-300/40" },
+  { id: "night", label: "Night Ambience", description: "Crickets and night sounds", icon: "🌙", color: "text-violet-600 dark:text-violet-300", bg: "from-indigo-100/50 to-violet-100/50 dark:from-indigo-900/30 dark:to-violet-900/30", border: "border-indigo-300/40" },
   { id: "piano", label: "Soft Piano", description: "Gentle piano melodies", icon: "🎹", color: "text-violet-600 dark:text-violet-300", bg: "from-violet-100/50 to-purple-100/50 dark:from-violet-900/30 dark:to-purple-900/30", border: "border-violet-300/40" },
   { id: "meditation", label: "Meditation", description: "Healing solfeggio tones", icon: "🔔", color: "text-amber-600 dark:text-amber-300", bg: "from-amber-100/50 to-orange-100/50 dark:from-amber-900/30 dark:to-orange-900/30", border: "border-amber-300/40" },
 ];
@@ -28,6 +31,7 @@ export default function Sounds() {
   const [playing, setPlaying] = useState<Record<string, boolean>>({});
   const [volumes, setVolumes] = useState<Record<string, number>>({});
   const [expanded, setExpanded] = useState<string | null>(null);
+  const [favorites, setFavorites] = useLocalStorage<string[]>("nc-sound-favs", []);
 
   function toggleSound(id: SoundType) {
     if (playing[id]) {
@@ -45,6 +49,10 @@ export default function Sounds() {
     audioService.setVolume(id, vol);
   }
 
+  function toggleFav(id: string) {
+    setFavorites(prev => prev.includes(id) ? prev.filter(f => f !== id) : [...prev, id]);
+  }
+
   const activeCount = Object.values(playing).filter(Boolean).length;
 
   return (
@@ -52,10 +60,10 @@ export default function Sounds() {
       <div className="max-w-2xl mx-auto">
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
           <h2 className="text-2xl font-serif font-semibold text-foreground">Nature Sounds</h2>
-          <p className="text-muted-foreground text-sm mt-1 font-sans">Mix and layer sounds to create your perfect soundscape.</p>
+          <p className="text-muted-foreground text-sm mt-1 font-sans">Mix and layer sounds to create your perfect soundscape. 🎵</p>
         </motion.div>
 
-        {/* Now playing bar */}
+        {/* Now playing bar with visualizer */}
         <AnimatePresence>
           {activeCount > 0 && (
             <motion.div
@@ -66,16 +74,15 @@ export default function Sounds() {
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="flex gap-0.5 items-end h-4">
-                    {[1, 2, 3, 4].map(i => (
-                      <div
+                  {/* Audio visualizer bars */}
+                  <div className="flex gap-0.5 items-end h-5">
+                    {[1, 2, 3, 4, 5, 6].map(i => (
+                      <motion.div
                         key={i}
                         className="w-1 bg-primary rounded-full"
-                        style={{
-                          animation: `sound-bar ${0.5 + i * 0.15}s ${i * 0.1}s ease-in-out infinite alternate`,
-                          height: "100%",
-                          transformOrigin: "bottom",
-                        }}
+                        animate={{ scaleY: [0.3, 1, 0.5, 0.8, 0.2, 1, 0.6][i % 7] }}
+                        transition={{ repeat: Infinity, duration: 0.6 + i * 0.12, ease: "easeInOut", repeatType: "reverse" }}
+                        style={{ height: "100%", transformOrigin: "bottom", originY: 1 }}
                       />
                     ))}
                   </div>
@@ -84,10 +91,7 @@ export default function Sounds() {
                   </span>
                 </div>
                 <button
-                  onClick={() => {
-                    audioService.stopAll();
-                    setPlaying({});
-                  }}
+                  onClick={() => { audioService.stopAll(); setPlaying({}); }}
                   data-testid="sounds-stop-all"
                   className="text-xs text-muted-foreground hover:text-foreground font-sans transition-colors"
                 >
@@ -104,13 +108,14 @@ export default function Sounds() {
             const isPlaying = playing[sound.id] || false;
             const vol = volumes[sound.id] ?? 0.5;
             const isExpanded = expanded === sound.id;
+            const isFav = favorites.includes(sound.id);
 
             return (
               <motion.div
                 key={sound.id}
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.07 }}
+                transition={{ delay: i * 0.06 }}
                 className={`glass rounded-2xl border ${sound.border} bg-gradient-to-br ${sound.bg} overflow-hidden transition-all duration-200 ${isPlaying ? "ring-1 ring-primary/30" : ""}`}
               >
                 <div
@@ -131,19 +136,28 @@ export default function Sounds() {
                         <p className="text-xs text-muted-foreground font-sans">{sound.description}</p>
                       </div>
                     </div>
-                    <motion.button
-                      whileHover={{ scale: 1.1 }}
-                      whileTap={{ scale: 0.9 }}
-                      onClick={(e) => { e.stopPropagation(); toggleSound(sound.id); }}
-                      data-testid={`sound-toggle-${sound.id}`}
-                      className={`w-10 h-10 rounded-full flex items-center justify-center transition-all ${
-                        isPlaying
-                          ? "bg-primary text-white shadow-md"
-                          : "bg-muted/60 text-muted-foreground hover:bg-muted hover:text-foreground"
-                      }`}
-                    >
-                      {isPlaying ? <Pause size={16} /> : <Play size={16} />}
-                    </motion.button>
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={(e) => { e.stopPropagation(); toggleFav(sound.id); }}
+                        data-testid={`sound-fav-${sound.id}`}
+                        className={`p-1.5 rounded-full transition-colors ${isFav ? "text-rose-500" : "text-muted-foreground/40 hover:text-rose-400"}`}
+                      >
+                        <Heart size={13} fill={isFav ? "currentColor" : "none"} />
+                      </button>
+                      <motion.button
+                        whileHover={{ scale: 1.1 }}
+                        whileTap={{ scale: 0.9 }}
+                        onClick={(e) => { e.stopPropagation(); toggleSound(sound.id); }}
+                        data-testid={`sound-toggle-${sound.id}`}
+                        className={`w-10 h-10 rounded-full flex items-center justify-center transition-all ${
+                          isPlaying
+                            ? "bg-primary text-white shadow-md"
+                            : "bg-muted/60 text-muted-foreground hover:bg-muted hover:text-foreground"
+                        }`}
+                      >
+                        {isPlaying ? <Pause size={16} /> : <Play size={16} />}
+                      </motion.button>
+                    </div>
                   </div>
                 </div>
 
@@ -183,7 +197,7 @@ export default function Sounds() {
           transition={{ delay: 0.8 }}
           className="text-center text-xs text-muted-foreground mt-8 font-sans"
         >
-          Tap any card to expand the volume control. Sounds are generated locally — no downloads needed.
+          Tap any card to expand the volume control. All sounds are generated locally — no downloads needed. 🎧
         </motion.p>
       </div>
     </div>
