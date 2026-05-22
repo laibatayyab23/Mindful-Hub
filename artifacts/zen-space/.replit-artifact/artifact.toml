@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/zen-space/"
+title = "Zen Space"
+version = "1.0.0"
+id = "artifacts/zen-space"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/zen-space/" ]
+localPort = 19604
+
+[services.development]
+run = "pnpm --filter @workspace/zen-space run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/zen-space", "run", "build" ]
+publicDir = "artifacts/zen-space/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19604"
+BASE_PATH = "/zen-space/"
